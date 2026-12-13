@@ -1,0 +1,90 @@
+/* 디자인 토큰과 기본 스타일. 값은 design/prototype.html과 맞춘다. */
+:root {
+  --paper: #ffffff;
+  --mist: #f4f6f4;
+  --ink: #1b211d;
+  --slate: #5e6a63;
+  --line: #e2e7e3;
+  --green: #1a7f47; /* 포인트 색은 이것 하나 */
+  --green-soft: #eef6f1;
+  --red: #b93a2a; /* 오류에만 쓴다 */
+  --red-soft: #fbefec;
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --measure: 720px; /* 본문 폭 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.65 'IBM Plex Sans KR', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 72px;
+}
+
+code,
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.92em;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 56px 24px 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--slate);
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-top: 32px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
