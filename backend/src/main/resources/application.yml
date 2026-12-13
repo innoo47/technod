@@ -16,6 +16,11 @@ technod:
     daily-limit: 30
   wrong-note:
     threshold: 70
+  zone: Asia/Seoul
   jwt:
+    # 서명 키(32바이트 이상). 운영에서는 환경 변수 JWT_SECRET으로만 받는다.
+    secret: ${JWT_SECRET}
     access-token-validity: 1h
     refresh-token-validity: 14d
+    # 만료된 refresh token 행 정리 (매일 새벽 4시, technod.zone 기준)
+    cleanup-cron: "0 0 4 * * *"
