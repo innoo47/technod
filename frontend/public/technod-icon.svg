@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="TechNod">
+  <rect width="32" height="32" rx="8" fill="#1A7F47"/>
+  <path d="M9 8H23A3 3 0 0 1 26 11V18A3 3 0 0 1 23 21H14L10 24.5V21H9A3 3 0 0 1 6 18V11A3 3 0 0 1 9 8Z" fill="#FFFFFF"/>
+  <polyline points="11.5,14.6 14.8,17.6 20.5,11.6" fill="none" stroke="#1A7F47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

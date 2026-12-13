@@ -21,6 +21,7 @@
 | `docs/backend/api.md` | API 규칙 | controller·dto·global, `frontend/src/` |
 | `docs/backend/grading.md` | AI 채점 규칙 | grading·attempt, `application*.yml` |
 | `docs/frontend/tech-stack.md` | 프론트엔드 기술 스택 | `frontend/` |
+| `docs/frontend/commands.md` | 개발 서버·빌드·린트 명령어, 프록시 | `frontend/` |
 | `docs/frontend/conventions.md` | 프론트엔드 규칙 | `frontend/` |
 
 - 작업에 필요한 규칙 파일이 아직 읽히지 않았으면(예: 코드를 건드리기 전에 설계를 논의할 때) 위 표에서 찾아 직접 읽는다.
@@ -38,5 +39,5 @@ technod/
 ├── docs/              규칙 문서 (project / backend / frontend)
 ├── design/            디자인 시안 (수정 시 화면설계서와 맞춘다)
 ├── backend/           Spring Boot (com.technod)
-└── frontend/          React (Vite)
+└── frontend/          React (Vite, TypeScript)
 ```
