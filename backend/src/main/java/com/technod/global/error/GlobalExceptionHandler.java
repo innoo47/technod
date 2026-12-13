@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.servlet.ServletException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponseException;
@@ -29,8 +30,9 @@ public class GlobalExceptionHandler {
 		return toResponse(ErrorCode.INVALID_INPUT, ErrorResponse.of(ErrorCode.INVALID_INPUT, errors));
 	}
 
-	@ExceptionHandler(HttpMessageNotReadableException.class)
-	ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException e) {
+	/** 본문이 JSON이 아니거나, 경로·쿼리 값의 타입이 맞지 않을 때(예: 숫자 자리에 문자). */
+	@ExceptionHandler({HttpMessageNotReadableException.class, TypeMismatchException.class})
+	ResponseEntity<ErrorResponse> handleUnreadable(Exception e) {
 		return toResponse(ErrorCode.INVALID_INPUT, ErrorResponse.of(ErrorCode.INVALID_INPUT));
 	}
 
