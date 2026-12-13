@@ -6,7 +6,7 @@ spring:
   jpa:
     open-in-view: false
 
-# 바뀔 수 있는 값은 코드에 두지 않고 여기서 관리한다 (CLAUDE.md 도메인 규칙)
+# 바뀔 수 있는 값은 코드에 두지 않고 여기서 관리한다 (docs/project/decisions.md)
 technod:
   grading:
     model: claude-opus-5-5
