@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechNod 시안</title>
+<link rel="icon" href="technod-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --mist: #F4F6F4;
+    --ink: #1B211D;
+    --slate: #5E6A63;
+    --line: #E2E7E3;
+    --green: #1A7F47;
+    --green-soft: #EEF6F1;
+    --red: #B93A2A;
+    --red-soft: #FBEFEC;
+    --radius-s: 6px;
+    --radius-m: 10px;
+    --measure: 720px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.65 "IBM Plex Sans KR", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 72px;
+  }
+  code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .92em; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  /* top bar */
+  .bar { border-bottom: 1px solid var(--line); }
+  .bar-in {
+    padding: 12px 32px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .profile-wrap { position: relative; }
+  .profile {
+    display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 4px;
+    background: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+  }
+  .profile:hover, .profile[aria-expanded="true"] { border-color: var(--line); background: var(--mist); }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; overflow: hidden;
+    background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 14px;
+  }
+  .avatar.lg { width: 40px; height: 40px; font-size: 16px; }
+  .profile-name { font-weight: 500; font-size: 15px; }
+  .caret { width: 8px; height: 8px; border-right: 1.5px solid var(--slate); border-bottom: 1.5px solid var(--slate); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+  .profile[aria-expanded="true"] .caret { transform: rotate(225deg) translateY(-2px); }
+  .popover {
+    position: absolute; right: 0; top: calc(100% + 8px); width: 240px; z-index: 20;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m);
+    box-shadow: 0 8px 24px rgba(27,33,29,.08); padding: 6px;
+  }
+  .pop-head { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .pop-head strong { display: block; font-size: 15px; }
+  .pop-head div span { display: block; font-size: 13px; color: var(--slate); }
+  .pop-item {
+    display: block; width: 100%; text-align: left; padding: 9px 10px; border: 0; border-radius: var(--radius-s);
+    background: none; cursor: pointer; font-size: 15px;
+  }
+  .pop-item:hover, .pop-item:focus-visible { background: var(--mist); outline: none; }
+  .pop-item.danger { color: var(--red); }
+  .pop-sep { height: 1px; background: var(--line); margin: 6px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+  .brand-icon { display: block; flex: none; }
+  .bar nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .navlink { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--slate); }
+  .navlink[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--green); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 20px; border-radius: var(--radius-s);
+    border: 1px solid transparent; cursor: pointer; font-weight: 600; white-space: nowrap;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: #156B3C; }
+  .btn-primary:disabled { background: var(--line); color: var(--slate); cursor: not-allowed; }
+  .btn-outline { background: var(--paper); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-small { height: 36px; padding: 0 14px; font-weight: 500; }
+  .btn-block { width: 100%; }
+
+  main { max-width: var(--measure); margin: 0 auto; padding: 56px 24px 0; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+  h1 { font-size: 28px; line-height: 1.35; font-weight: 700; letter-spacing: -.02em; margin: 0 0 8px; }
+  .lede { color: var(--slate); margin: 0; }
+  .muted { color: var(--slate); }
+  .pill {
+    display: inline-block; padding: 1px 10px; border-radius: 999px;
+    background: var(--mist); color: var(--slate); font-size: 13px; font-weight: 500;
+  }
+
+  /* SCR-01 topics as a list */
+  .topics { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .topic {
+    width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 24px;
+    padding: 22px 4px; background: none; border: 0; border-bottom: 1px solid var(--line);
+    text-align: left; cursor: pointer;
+  }
+  .topic-name { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+  .topic-desc { grid-column: 1; color: var(--slate); font-size: 15px; }
+  .topic-count { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--slate); font-size: 14px; }
+  .topic:hover .topic-name { color: var(--green); }
+  .topic:hover { background: linear-gradient(90deg, var(--green-soft), transparent 70%); }
+
+  /* practice header row */
+  .crumbs { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; font-size: 15px; }
+  .crumbs .back { background: none; border: 0; padding: 0; cursor: pointer; color: var(--slate); }
+  .crumbs .back:hover { color: var(--ink); }
+  .crumbs .title { font-weight: 600; }
+  .crumbs .progress { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--slate); }
+
+  /* the question: the one bold element */
+  .question {
+    border-left: 4px solid var(--green); padding: 4px 0 4px 24px; margin: 0 0 32px;
+  }
+  .question p { margin: 0; font-size: 22px; line-height: 1.55; font-weight: 600; letter-spacing: -.015em; }
+  .question.small { border-left-width: 3px; margin-bottom: 24px; }
+  .question.small p { font-size: 16px; font-weight: 500; color: var(--slate); }
+
+  .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  textarea, input[type=email], input[type=password], input[type=text], select {
+    width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px 14px;
+  }
+  textarea { min-height: 300px; resize: vertical; line-height: 1.7; }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+  textarea[readonly] { background: var(--mist); color: var(--slate); }
+  .under { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+  .counter { color: var(--slate); font-size: 14px; }
+  .under .btn { margin-left: auto; }
+  .error {
+    display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px;
+    background: var(--red-soft); color: var(--red); border-radius: var(--radius-s); font-size: 15px;
+  }
+  .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid rgba(94,106,99,.3); border-top-color: var(--slate);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* result */
+  .answer-box { background: var(--mist); border-radius: var(--radius-s); padding: 16px 18px; color: var(--slate); font-size: 15px; }
+  .result { margin-top: 40px; }
+  .score-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .score { font-size: 40px; font-weight: 700; letter-spacing: -.03em; color: var(--green); line-height: 1; }
+  .score small { font-size: 18px; font-weight: 600; margin-left: 2px; }
+  .scale { position: relative; height: 8px; background: var(--mist); border-radius: 999px; margin-bottom: 6px; }
+  .scale-fill { position: absolute; inset: 0 auto 0 0; background: var(--green); border-radius: 999px; }
+  .scale-pass { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); opacity: .35; }
+  .scale-legend { position: relative; height: 18px; font-size: 12px; color: var(--slate); margin-bottom: 20px; }
+  .scale-legend span { position: absolute; top: 0; }
+  .scale-legend .l0 { left: 0; }
+  .scale-legend .l70 { left: 70%; transform: translateX(-50%); }
+  .scale-legend .l100 { right: 0; }
+  .summary { margin: 0 0 32px; font-size: 17px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .two h3, .follow h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+  .two ul { margin: 0; padding: 0; list-style: none; }
+  .two li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; }
+  .two .good li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 6px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+  .two .fix li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--slate); }
+  .follow { margin-top: 32px; padding: 18px 20px; background: var(--green-soft); border-radius: var(--radius-m); }
+  .follow p { margin: 0; font-weight: 500; }
+  details { margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--slate); transition: transform .15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details .model { padding: 0 0 18px 18px; color: var(--slate); font-size: 15px; }
+  .actions { display: flex; justify-content: flex-end; margin-top: 32px; }
+
+  /* history */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--radius-m); margin: 32px 0; }
+  .tile { padding: 18px 20px; }
+  .tile + .tile { border-left: 1px solid var(--line); }
+  .tile dt { color: var(--slate); font-size: 14px; }
+  .tile dd { margin: 4px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; margin-bottom: 40px; }
+  .charts h3 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .charts svg { width: 100%; height: auto; display: block; }
+  .filters { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .filters select { width: auto; padding: 8px 12px; }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; }
+  .toggle input { appearance: none; width: 36px; height: 20px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; margin: 0; transition: background .15s; }
+  .toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .toggle input:checked { background: var(--green); }
+  .toggle input:checked::after { transform: translateX(16px); }
+  .attempts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .attempt { width: 100%; display: grid; grid-template-columns: 92px 104px 1fr 48px; gap: 12px; align-items: center; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; font-size: 15px; }
+  .attempt:hover { background: var(--mist); }
+  .attempt .q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .attempt .s { text-align: right; font-weight: 600; }
+  .attempt .s.low { color: var(--red); }
+  .empty { padding: 32px 0; color: var(--slate); }
+
+  /* auth */
+  .auth { max-width: 400px; margin: 24px auto 0; }
+  .auth h1 { margin-bottom: 28px; }
+  .field { margin-bottom: 18px; }
+  .help { display: block; font-size: 13px; color: var(--slate); margin-top: 6px; }
+  .field.bad input { border-color: var(--red); }
+  .field.bad .help { color: var(--red); }
+  .switch { margin-top: 20px; text-align: center; color: var(--slate); font-size: 15px; }
+  .switch button { background: none; border: 0; padding: 0; color: var(--green); font-weight: 600; cursor: pointer; }
+
+  /* mypage */
+  .settings { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .settings h2 { font-size: 18px; font-weight: 700; letter-spacing: -.015em; margin: 0 0 20px; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar.xl { width: 72px; height: 72px; font-size: 26px; }
+  .photo-row { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+  .photo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .photo-actions .help { flex-basis: 100%; margin-top: 0; }
+  .btn-text { background: none; border: 0; padding: 0; color: var(--slate); cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .btn-text:hover { color: var(--ink); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .input-row { display: flex; gap: 8px; max-width: 400px; }
+  .input-row .btn { height: auto; }
+  .static { margin: 0; }
+  #pw-form { max-width: 400px; }
+  .form-end { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 8px; }
+  #pw-form .form-end { justify-content: space-between; }
+  .status { font-size: 14px; color: var(--green); }
+  .check { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; cursor: pointer; font-size: 15px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
+  .btn-danger { background: var(--paper); color: var(--red); border-color: var(--red); }
+  .btn-danger:hover:not(:disabled) { background: var(--red-soft); }
+  .btn-danger:disabled { color: var(--slate); border-color: var(--line); cursor: not-allowed; }
+  .danger-zone h2 { color: var(--red); }
+
+  /* reviewer jump bar (not part of the product) */
+  .review {
+    position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff;
+    display: flex; gap: 4px; align-items: center; padding: 8px 12px; overflow-x: auto; font-size: 13px; z-index: 10;
+  }
+  .review span { opacity: .6; margin-right: 8px; white-space: nowrap; }
+  .review button { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 4px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .review button.on { background: #fff; color: var(--ink); }
+
+  @media (max-width: 640px) {
+    main { padding-top: 32px; }
+    h1 { font-size: 24px; }
+    .question p { font-size: 19px; }
+    .two, .charts { grid-template-columns: 1fr; gap: 24px; }
+    .tiles { grid-template-columns: 1fr; }
+    .tile + .tile { border-left: 0; border-top: 1px solid var(--line); }
+    .attempt { grid-template-columns: 1fr auto; }
+    .attempt .d { grid-column: 1; font-size: 13px; color: var(--slate); }
+    .attempt .t { display: none; }
+    .attempt .q { grid-column: 1; }
+    .attempt .s { grid-row: 1 / span 2; grid-column: 2; }
+    .crumbs { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#" data-go="main" aria-label="TechNod 홈">
+      <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1A7F47"/>
+        <path d="M9 8H23A3 3 0 0 1 26 11V18A3 3 0 0 1 23 21H14L10 24.5V21H9A3 3 0 0 1 6 18V11A3 3 0 0 1 9 8Z" fill="#FFFFFF"/>
+        <polyline points="11.5,14.6 14.8,17.6 20.5,11.6" fill="none" stroke="#1A7F47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TechNod</span>
+    </a>
+    <nav>
+      <button class="navlink" data-go="history" id="nav-history">기록</button>
+      <button class="btn btn-outline btn-small" id="nav-login" data-go="login">로그인</button>
+      <div class="profile-wrap" id="nav-profile" hidden>
+        <button class="profile" id="profile-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+          <span class="avatar" aria-hidden="true">백</span>
+          <span class="profile-name">백엔드준비생</span>
+          <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="popover" id="profile-menu" role="menu" aria-labelledby="profile-btn" hidden>
+          <div class="pop-head">
+            <span class="avatar lg" aria-hidden="true">백</span>
+            <div><strong>백엔드준비생</strong><span>dev@example.com</span></div>
+          </div>
+          <button class="pop-item" role="menuitem" data-go="mypage">마이페이지</button>
+          <button class="pop-item" role="menuitem" data-go="history">풀이 기록</button>
+          <div class="pop-sep" role="separator"></div>
+          <button class="pop-item danger" role="menuitem" data-go="logout">로그아웃</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- SCR-01 메인 -->
+  <section class="screen" id="main" aria-labelledby="main-h">
+    <h1 id="main-h">오늘 연습할 주제를 고르세요</h1>
+    <p class="lede">질문에 답하면 AI가 점수와 보완할 점을 알려줘요.</p>
+    <ul class="topics">
+      <li><button class="topic" data-topic="Java"><span class="topic-name">Java</span><span class="topic-desc">컬렉션, JVM, 예외 처리, 동시성</span><span class="topic-count">20문항</span></button></li>
+      <li><button class="topic" data-topic="DB"><span class="topic-name">DB</span><span class="topic-desc">인덱스, 트랜잭션, 정규화, 실행 계획</span><span class="topic-count">20문항</span></button></li>
+      <li><button class="topic" data-topic="Spring Boot"><span class="topic-name">Spring Boot</span><span class="topic-desc">IoC/DI, AOP, JPA, Spring Security</span><span class="topic-count">20문항</span></button></li>
+      <li><button class="topic" data-topic="CS"><span class="topic-name">CS</span><span class="topic-desc">운영체제, 네트워크, 자료구조</span><span class="topic-count">20문항</span></button></li>
+      <li><button class="topic" data-topic="OOP"><span class="topic-name">OOP</span><span class="topic-desc">SOLID, 다형성, 디자인 패턴</span><span class="topic-count">20문항</span></button></li>
+    </ul>
+  </section>
+
+  <!-- SCR-02 답변 작성 (+ 채점 중, 채점 오류 상태) -->
+  <section class="screen" id="write" aria-labelledby="write-h">
+    <div class="crumbs">
+      <button class="back" data-go="main">← 주제 목록</button>
+      <span class="title topic-title" id="write-h">Java 면접 연습</span>
+      <span class="progress">3 / 20 <span class="pill">보통</span></span>
+    </div>
+    <div class="question"><p>HashMap과 ConcurrentHashMap의 차이를 설명하고, 멀티스레드 환경에서 HashMap을 쓰면 어떤 문제가 생기는지 말해 주세요.</p></div>
+    <label class="field-label" for="answer">내 답변</label>
+    <textarea id="answer" maxlength="3000" placeholder="실제 면접처럼 말하듯이 답변을 작성해 보세요."></textarea>
+    <div class="error" id="write-error" role="alert" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+      <span>채점 서버에 연결하지 못했어요. 작성한 답변은 그대로 있으니 다시 제출해 주세요.</span>
+    </div>
+    <div class="under">
+      <span class="counter"><span id="count">0</span> / 3,000</span>
+      <button class="btn btn-primary" id="submit" disabled>제출하기</button>
+    </div>
+  </section>
+
+  <!-- SCR-03 채점 결과 -->
+  <section class="screen" id="result" aria-labelledby="result-h">
+    <div class="crumbs">
+      <button class="back" data-go="main">← 주제 목록</button>
+      <span class="title topic-title" id="result-h">Java 면접 연습</span>
+      <span class="progress">3 / 20 <span class="pill">보통</span></span>
+    </div>
+    <div class="question small"><p>HashMap과 ConcurrentHashMap의 차이를 설명하고, 멀티스레드 환경에서 HashMap을 쓰면 어떤 문제가 생기는지 말해 주세요.</p></div>
+    <span class="field-label">내 답변</span>
+    <div class="answer-box" id="result-answer"></div>
+    <div class="result" data-feedback></div>
+    <div class="actions"><button class="btn btn-primary" data-go="write" data-reset>다음 질문</button></div>
+  </section>
+
+  <!-- SCR-04 기록·통계 -->
+  <section class="screen" id="history" aria-labelledby="history-h">
+    <h1 id="history-h">풀이 기록</h1>
+    <dl class="tiles">
+      <div class="tile"><dt>푼 문제</dt><dd>42개</dd></div>
+      <div class="tile"><dt>평균 점수</dt><dd>74점</dd></div>
+      <div class="tile"><dt>가장 약한 주제</dt><dd>DB</dd></div>
+    </dl>
+    <div class="charts">
+      <figure style="margin:0">
+        <h3>날짜별 평균 점수</h3>
+        <svg viewBox="0 0 360 160" role="img" aria-label="최근 14일 평균 점수, 61점에서 81점 사이">
+          <line x1="28" y1="16" x2="352" y2="16" stroke="#E2E7E3"/>
+          <line x1="28" y1="52" x2="352" y2="52" stroke="#5E6A63" stroke-dasharray="3 4" opacity=".5"/>
+          <line x1="28" y1="136" x2="352" y2="136" stroke="#E2E7E3"/>
+          <text x="22" y="20" text-anchor="end" font-size="10" fill="#5E6A63">100</text>
+          <text x="22" y="56" text-anchor="end" font-size="10" fill="#5E6A63">70</text>
+          <text x="22" y="140" text-anchor="end" font-size="10" fill="#5E6A63">0</text>
+          <polyline fill="none" stroke="#1A7F47" stroke-width="2.5" stroke-linejoin="round" points="28,57 53,62 78,54 103,63 128,59 153,52 178,56 202,50 227,53 252,47 277,51 302,45 327,48 352,39"/>
+          <circle cx="352" cy="39" r="4" fill="#1A7F47"/>
+          <text x="346" y="31" text-anchor="end" font-size="11" font-weight="600" fill="#1A7F47">81</text>
+          <text x="28" y="154" font-size="10" fill="#5E6A63">11.15</text>
+          <text x="352" y="154" text-anchor="end" font-size="10" fill="#5E6A63">11.28</text>
+        </svg>
+      </figure>
+      <figure style="margin:0">
+        <h3>주제별 평균</h3>
+        <svg viewBox="0 0 260 160" role="img" aria-label="주제별 평균 점수: Java 81, Spring Boot 77, OOP 75, CS 72, DB 63">
+          <g font-size="12" fill="#1B211D">
+            <text x="0" y="22">Java</text><rect x="86" y="11" width="140" height="14" rx="3" fill="#1A7F47"/><text x="232" y="22" fill="#5E6A63">81</text>
+            <text x="0" y="52">Spring Boot</text><rect x="86" y="41" width="133" height="14" rx="3" fill="#1A7F47"/><text x="225" y="52" fill="#5E6A63">77</text>
+            <text x="0" y="82">OOP</text><rect x="86" y="71" width="129" height="14" rx="3" fill="#1A7F47"/><text x="221" y="82" fill="#5E6A63">75</text>
+            <text x="0" y="112">CS</text><rect x="86" y="101" width="124" height="14" rx="3" fill="#1A7F47"/><text x="216" y="112" fill="#5E6A63">72</text>
+            <text x="0" y="142">DB</text><rect x="86" y="131" width="108" height="14" rx="3" fill="#9AA59F"/><text x="200" y="142" fill="#5E6A63">63</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+    <div class="filters">
+      <select id="filter-topic" aria-label="주제 필터">
+        <option value="">전체 주제</option><option>Java</option><option>DB</option><option>Spring Boot</option><option>CS</option><option>OOP</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="filter-wrong"> 오답 노트만 보기 (70점 미만)</label>
+    </div>
+    <ul class="attempts" id="attempts"></ul>
+  </section>
+
+  <!-- SCR-05 풀이 상세 -->
+  <section class="screen" id="detail" aria-labelledby="detail-h">
+    <div class="crumbs">
+      <button class="back" data-go="history">← 기록으로</button>
+      <span class="pill" id="detail-topic">Java</span>
+      <span class="pill">보통</span>
+      <span class="muted" id="detail-date">2026.11.28 14:32</span>
+    </div>
+    <div class="question"><p id="detail-h">HashMap과 ConcurrentHashMap의 차이를 설명하고, 멀티스레드 환경에서 HashMap을 쓰면 어떤 문제가 생기는지 말해 주세요.</p></div>
+    <span class="field-label">내 답변</span>
+    <div class="answer-box">HashMap은 동기화가 안 돼서 여러 스레드가 동시에 쓰면 데이터가 꼬일 수 있고, ConcurrentHashMap은 버킷 단위로 락을 걸어서 스레드에 안전합니다. 그래서 멀티스레드 환경에서는 ConcurrentHashMap을 써야 합니다.</div>
+    <div class="result" data-feedback></div>
+    <div class="actions"><button class="btn btn-outline" data-go="write" data-reset>이 질문 다시 풀기</button></div>
+  </section>
+
+  <!-- SCR-08 마이페이지 -->
+  <section class="screen" id="mypage" aria-labelledby="mypage-h">
+    <h1 id="mypage-h">마이페이지</h1>
+    <p class="lede">프로필과 계정 정보를 관리해요.</p>
+
+    <section class="settings" aria-labelledby="set-profile">
+      <h2 id="set-profile">프로필</h2>
+      <div class="photo-row">
+        <span class="avatar xl" aria-hidden="true">백</span>
+        <div class="photo-actions">
+          <label class="btn btn-outline btn-small" for="photo-input">사진 변경</label>
+          <input id="photo-input" type="file" accept="image/png, image/jpeg, image/webp" class="visually-hidden">
+          <button class="btn-text" id="photo-reset" type="button">기본 이미지로</button>
+          <span class="help">JPG, PNG, WEBP 파일, 5MB 이하</span>
+        </div>
+      </div>
+      <form id="nick-form" class="inline-form" novalidate>
+        <div class="field" id="nick-field">
+          <label class="field-label" for="nick">닉네임</label>
+          <div class="input-row">
+            <input id="nick" type="text" maxlength="10" value="백엔드준비생">
+            <button class="btn btn-primary btn-small" type="submit" id="nick-save" disabled>저장</button>
+          </div>
+          <span class="help" id="nick-help">2~10자</span>
+        </div>
+      </form>
+      <div class="field">
+        <span class="field-label">이메일</span>
+        <p class="static">dev@example.com</p>
+        <span class="help">가입한 이메일은 바꿀 수 없어요.</span>
+      </div>
+    </section>
+
+    <section class="settings" aria-labelledby="set-pw">
+      <h2 id="set-pw">비밀번호 변경</h2>
+      <form id="pw-form" novalidate>
+        <div class="field" id="pw-cur-field"><label class="field-label" for="pw-cur">현재 비밀번호</label><input id="pw-cur" type="password" autocomplete="current-password"><span class="help" id="pw-cur-help" hidden>현재 비밀번호가 맞지 않아요.</span></div>
+        <div class="field"><label class="field-label" for="pw-new">새 비밀번호</label><input id="pw-new" type="password" autocomplete="new-password"><span class="help">8자 이상</span></div>
+        <div class="field" id="pw-new2-field"><label class="field-label" for="pw-new2">새 비밀번호 확인</label><input id="pw-new2" type="password" autocomplete="new-password"><span class="help" id="pw-new2-help" hidden>새 비밀번호가 서로 달라요.</span></div>
+        <div class="form-end"><span class="status" id="pw-status" role="status"></span><button class="btn btn-primary" type="submit" id="pw-save" disabled>비밀번호 변경</button></div>
+      </form>
+    </section>
+
+    <section class="settings danger-zone" aria-labelledby="set-leave">
+      <h2 id="set-leave">회원 탈퇴</h2>
+      <p class="muted">탈퇴하면 풀이 기록과 통계가 모두 삭제되고 되돌릴 수 없어요.</p>
+      <label class="check"><input type="checkbox" id="leave-agree"> 풀이 기록이 모두 삭제되는 것을 확인했어요.</label>
+      <div class="form-end"><button class="btn btn-danger" type="button" id="leave-btn" disabled>회원 탈퇴</button></div>
+    </section>
+  </section>
+
+  <!-- SCR-06 로그인 -->
+  <section class="screen" id="login" aria-labelledby="login-h">
+    <form class="auth" id="login-form" novalidate>
+      <h1 id="login-h">로그인</h1>
+      <div class="field"><label class="field-label" for="l-email">이메일</label><input id="l-email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+      <div class="field" id="l-pw-field"><label class="field-label" for="l-pw">비밀번호</label><input id="l-pw" type="password" autocomplete="current-password"><span class="help" id="l-help" hidden>이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.</span></div>
+      <button class="btn btn-primary btn-block" type="submit">로그인</button>
+      <p class="switch">계정이 없나요? <button type="button" data-go="signup">회원가입</button></p>
+    </form>
+  </section>
+
+  <!-- SCR-07 회원가입 -->
+  <section class="screen" id="signup" aria-labelledby="signup-h">
+    <form class="auth" id="signup-form" novalidate>
+      <h1 id="signup-h">회원가입</h1>
+      <div class="field" id="s-email-field"><label class="field-label" for="s-email">이메일</label><input id="s-email" type="email" autocomplete="email" placeholder="name@example.com"><span class="help" id="s-email-help" hidden>이미 가입된 이메일이에요. 로그인해 주세요.</span></div>
+      <div class="field"><label class="field-label" for="s-nick">닉네임</label><input id="s-nick" type="text" maxlength="10"><span class="help">2~10자</span></div>
+      <div class="field"><label class="field-label" for="s-pw">비밀번호</label><input id="s-pw" type="password" autocomplete="new-password"><span class="help">8자 이상</span></div>
+      <div class="field" id="s-pw2-field"><label class="field-label" for="s-pw2">비밀번호 확인</label><input id="s-pw2" type="password" autocomplete="new-password"><span class="help" id="s-pw2-help" hidden>비밀번호가 서로 달라요.</span></div>
+      <button class="btn btn-primary btn-block" type="submit" id="s-submit" disabled>가입하기</button>
+      <p class="switch">이미 계정이 있나요? <button type="button" data-go="login">로그인</button></p>
+    </form>
+  </section>
+</main>
+
+<div class="review" aria-label="시안 화면 이동 (검토용)">
+  <span>시안 검토</span>
+  <button data-jump="main">SCR-01 메인</button>
+  <button data-jump="write">SCR-02 답변 작성</button>
+  <button data-jump="grading">채점 중</button>
+  <button data-jump="error">채점 오류</button>
+  <button data-jump="result">SCR-03 채점 결과</button>
+  <button data-jump="history">SCR-04 기록·통계</button>
+  <button data-jump="detail">SCR-05 풀이 상세</button>
+  <button data-jump="login">SCR-06 로그인</button>
+  <button data-jump="signup">SCR-07 회원가입</button>
+  <button data-jump="mypage">SCR-08 마이페이지</button>
+</div>
+
+<template id="feedback-tpl">
+  <div class="score-row"><span class="score">78<small>점</small></span><span class="muted">/ 100</span></div>
+  <div class="scale" aria-hidden="true"><span class="scale-fill" style="width:78%"></span><span class="scale-pass" style="left:70%"></span></div>
+  <div class="scale-legend" aria-hidden="true"><span class="l0">0</span><span class="l70">오답 노트 기준 70</span><span class="l100">100</span></div>
+  <p class="summary">동기화 방식의 차이는 정확하지만, HashMap에서 생기는 구체적인 문제 상황 설명이 부족해요.</p>
+  <div class="two">
+    <div class="good"><h3>잘한 점</h3><ul><li><code>ConcurrentHashMap</code>이 스레드에 안전한 이유를 락 범위로 설명했어요.</li><li>멀티스레드 환경에서 무엇을 써야 하는지 결론이 분명해요.</li></ul></div>
+    <div class="fix"><h3>보완할 점</h3><ul><li>동시에 <code>put</code>할 때 값이 사라지는 등 실제로 생기는 문제를 예로 들어 보세요.</li><li>Java 8 이후 CAS와 노드 단위 동기화로 바뀐 점을 덧붙이면 좋아요.</li></ul></div>
+  </div>
+  <div class="follow"><h3>꼬리 질문</h3><p><code>ConcurrentHashMap</code>은 Java 8 이후 내부 구조가 어떻게 바뀌었나요?</p></div>
+  <details><summary>모범 답안 보기</summary><div class="model">HashMap은 동기화를 하지 않아 여러 스레드가 동시에 쓰면 값이 덮어써지거나 사라질 수 있습니다. ConcurrentHashMap은 Java 7까지는 세그먼트 단위 락을, Java 8부터는 CAS와 버킷의 첫 노드 단위 synchronized를 써서 읽기는 락 없이, 쓰기는 필요한 버킷만 잠급니다. 그래서 여러 스레드가 함께 쓰는 캐시나 카운터에는 ConcurrentHashMap을 씁니다.</div></details>
+</template>
+
+<script>
+  const state = { loggedIn: false, topic: "Java", nextAfterLogin: null };
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const answer = $("#answer"), submit = $("#submit"), count = $("#count"), err = $("#write-error");
+  const sample = "HashMap은 동기화가 안 돼서 여러 스레드가 동시에 쓰면 데이터가 꼬일 수 있고, ConcurrentHashMap은 버킷 단위로 락을 걸어서 스레드에 안전합니다. 그래서 멀티스레드 환경에서는 ConcurrentHashMap을 써야 합니다.";
+  const needsLogin = ["write", "result", "history", "detail", "mypage"];
+  const WRONG_NOTE_THRESHOLD = 70;
+
+  $$("[data-feedback]").forEach(el => el.appendChild($("#feedback-tpl").content.cloneNode(true)));
+
+  function show(id, mark = id) {
+    if (needsLogin.includes(id) && !state.loggedIn) { state.nextAfterLogin = id; id = mark = "login"; }
+    $$(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+    $("#nav-history").setAttribute("aria-current", id === "history" || id === "detail" ? "page" : "false");
+    $$(".review button").forEach(b => b.classList.toggle("on", b.dataset.jump === mark));
+    window.scrollTo(0, 0);
+  }
+  function setLoggedIn(v) {
+    state.loggedIn = v;
+    $("#nav-login").hidden = v;
+    $("#nav-profile").hidden = !v;
+    closeMenu();
+  }
+  const profileBtn = $("#profile-btn"), menu = $("#profile-menu");
+  function openMenu() {
+    menu.hidden = false; profileBtn.setAttribute("aria-expanded", "true");
+    $(".pop-item", menu).focus();
+  }
+  function closeMenu(focusBack = false) {
+    menu.hidden = true; profileBtn.setAttribute("aria-expanded", "false");
+    if (focusBack) profileBtn.focus();
+  }
+  profileBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    menu.hidden ? openMenu() : closeMenu();
+  });
+  document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest("#nav-profile")) closeMenu(); });
+  document.addEventListener("keydown", e => {
+    if (menu.hidden) return;
+    const items = $$(".pop-item", menu), i = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  function resetWrite() {
+    answer.value = ""; answer.readOnly = false; err.hidden = true;
+    submit.disabled = true; submit.textContent = "제출하기"; count.textContent = "0";
+  }
+  function resetAuth() {
+    $$(".auth input").forEach(i => i.value = "");
+    $$(".auth .field").forEach(f => f.classList.remove("bad"));
+    ["#l-help", "#s-email-help", "#s-pw2-help"].forEach(s => $(s).hidden = true);
+    $("#s-submit").disabled = true;
+  }
+  function setTopic(t) { state.topic = t; $$(".topic-title").forEach(el => el.textContent = `${t} 면접 연습`); }
+
+  document.addEventListener("click", e => {
+    const go = e.target.closest("[data-go]");
+    if (go) {
+      e.preventDefault();
+      closeMenu();
+      if (go.dataset.go === "logout") { setLoggedIn(false); return show("main"); }
+      if (go.hasAttribute("data-reset")) resetWrite();
+      return show(go.dataset.go);
+    }
+    const topic = e.target.closest("[data-topic]");
+    if (topic) { setTopic(topic.dataset.topic); resetWrite(); return show("write"); }
+    const jump = e.target.closest("[data-jump]");
+    if (jump) {
+      const j = jump.dataset.jump;
+      setLoggedIn(!["login", "signup"].includes(j));
+      if (["login", "signup"].includes(j)) resetAuth();
+      if (j === "grading") { resetWrite(); answer.value = sample; grading(); return show("write", "grading"); }
+      if (j === "error") { resetWrite(); answer.value = sample; onInput(); err.hidden = false; return show("write", "error"); }
+      if (j === "write") resetWrite();
+      if (j === "result") $("#result-answer").textContent = sample;
+      return show(j);
+    }
+    const row = e.target.closest("[data-attempt]");
+    if (row) {
+      const a = attempts[+row.dataset.attempt];
+      $("#detail-topic").textContent = a.topic; $("#detail-date").textContent = `2026.${a.date}`;
+      return show("detail");
+    }
+  });
+
+  function onInput() {
+    count.textContent = answer.value.length.toLocaleString();
+    submit.disabled = answer.value.trim().length === 0;
+  }
+  answer.addEventListener("input", onInput);
+
+  function grading() {
+    answer.readOnly = true; err.hidden = true; submit.disabled = true;
+    submit.innerHTML = '<span class="spinner" aria-hidden="true"></span>채점 중';
+  }
+  submit.addEventListener("click", () => {
+    grading();
+    setTimeout(() => {
+      if ($(".review button.on")?.dataset.jump === "grading") return;
+      $("#result-answer").textContent = answer.value;
+      show("result");
+    }, 1400);
+  });
+
+  const attempts = [
+    { date: "11.28 14:32", topic: "Java", q: "HashMap과 ConcurrentHashMap의 차이를 설명해 주세요.", s: 78 },
+    { date: "11.28 14:20", topic: "DB", q: "트랜잭션 격리 수준 4가지와 각각에서 생기는 문제를 설명해 주세요.", s: 54 },
+    { date: "11.27 21:05", topic: "Spring Boot", q: "@Transactional이 같은 클래스 내부 호출에서 동작하지 않는 이유는 무엇인가요?", s: 82 },
+    { date: "11.27 20:48", topic: "OOP", q: "의존성 역전 원칙(DIP)을 예시와 함께 설명해 주세요.", s: 71 },
+    { date: "11.26 19:10", topic: "CS", q: "프로세스와 스레드의 차이, 그리고 컨텍스트 스위칭 비용을 설명해 주세요.", s: 66 },
+    { date: "11.26 18:52", topic: "DB", q: "B-Tree 인덱스가 범위 검색에 유리한 이유는 무엇인가요?", s: 49 },
+  ];
+  function renderAttempts() {
+    const t = $("#filter-topic").value, wrong = $("#filter-wrong").checked;
+    const rows = attempts.map((a, i) => ({ ...a, i })).filter(a => (!t || a.topic === t) && (!wrong || a.s < WRONG_NOTE_THRESHOLD));
+    $("#attempts").innerHTML = rows.length
+      ? rows.map(a => `<li><button class="attempt" data-attempt="${a.i}"><span class="d">${a.date}</span><span class="t"><span class="pill">${a.topic}</span></span><span class="q">${a.q}</span><span class="s${a.s < WRONG_NOTE_THRESHOLD ? " low" : ""}">${a.s}</span></button></li>`).join("")
+      : `<li class="empty">조건에 맞는 풀이가 없어요. 필터를 바꾸거나 새 문제를 풀어 보세요.</li>`;
+  }
+  $("#filter-topic").addEventListener("change", renderAttempts);
+  $("#filter-wrong").addEventListener("change", renderAttempts);
+  renderAttempts();
+
+  $("#login-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const ok = $("#l-email").value.includes("@") && $("#l-pw").value.length >= 8;
+    $("#l-pw-field").classList.toggle("bad", !ok); $("#l-help").hidden = ok;
+    if (ok) { setLoggedIn(true); const n = state.nextAfterLogin || "main"; state.nextAfterLogin = null; resetWrite(); show(n); }
+  });
+
+  const sf = ["#s-email", "#s-nick", "#s-pw", "#s-pw2"].map(s => $(s));
+  function checkSignup() {
+    const [em, nk, pw, pw2] = sf.map(i => i.value);
+    const mismatch = pw2.length > 0 && pw !== pw2;
+    $("#s-pw2-field").classList.toggle("bad", mismatch); $("#s-pw2-help").hidden = !mismatch;
+    $("#s-submit").disabled = !(em.includes("@") && nk.length >= 2 && pw.length >= 8 && pw === pw2);
+  }
+  sf.forEach(i => i.addEventListener("input", checkSignup));
+  $("#signup-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const taken = $("#s-email").value.trim() === "test@example.com";
+    $("#s-email-field").classList.toggle("bad", taken); $("#s-email-help").hidden = !taken;
+    if (!taken) { setLoggedIn(true); show("main"); }
+  });
+
+  // SCR-08 마이페이지
+  const user = { nick: "백엔드준비생", photo: null };
+  function paintUser() {
+    $$(".avatar").forEach(a => {
+      a.innerHTML = user.photo ? `<img src="${user.photo}" alt="">` : user.nick.charAt(0);
+    });
+    $$(".profile-name, .pop-head strong").forEach(el => el.textContent = user.nick);
+  }
+  $("#photo-input").addEventListener("change", e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { e.target.value = ""; return alert("5MB 이하 이미지만 올릴 수 있어요."); }
+    const r = new FileReader();
+    r.onload = () => { user.photo = r.result; paintUser(); };
+    r.readAsDataURL(f);
+  });
+  $("#photo-reset").addEventListener("click", () => { user.photo = null; $("#photo-input").value = ""; paintUser(); });
+
+  const nick = $("#nick");
+  nick.addEventListener("input", () => {
+    const v = nick.value.trim(), ok = v.length >= 2 && v.length <= 10;
+    $("#nick-field").classList.toggle("bad", v.length > 0 && !ok);
+    $("#nick-help").textContent = v.length > 0 && !ok ? "닉네임은 2~10자로 입력해 주세요." : "2~10자";
+    $("#nick-save").disabled = !ok || v === user.nick;
+  });
+  $("#nick-form").addEventListener("submit", e => {
+    e.preventDefault();
+    user.nick = nick.value.trim(); paintUser();
+    $("#nick-save").disabled = true; $("#nick-help").textContent = "닉네임을 저장했어요.";
+  });
+
+  const pw = ["#pw-cur", "#pw-new", "#pw-new2"].map(s => $(s));
+  function checkPw() {
+    const [cur, nw, nw2] = pw.map(i => i.value);
+    const mismatch = nw2.length > 0 && nw !== nw2;
+    $("#pw-new2-field").classList.toggle("bad", mismatch); $("#pw-new2-help").hidden = !mismatch;
+    $("#pw-save").disabled = !(cur.length > 0 && nw.length >= 8 && nw === nw2);
+    $("#pw-status").textContent = "";
+  }
+  pw.forEach(i => i.addEventListener("input", () => { $("#pw-cur-field").classList.remove("bad"); $("#pw-cur-help").hidden = true; checkPw(); }));
+  $("#pw-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (pw[0].value === "wrongpass") { $("#pw-cur-field").classList.add("bad"); $("#pw-cur-help").hidden = false; return; }
+    pw.forEach(i => i.value = ""); checkPw();
+    $("#pw-status").textContent = "비밀번호를 변경했어요.";
+  });
+
+  $("#leave-agree").addEventListener("change", e => $("#leave-btn").disabled = !e.target.checked);
+  $("#leave-btn").addEventListener("click", () => {
+    $("#leave-agree").checked = false; $("#leave-btn").disabled = true;
+    setLoggedIn(false); show("main");
+  });
+
+  paintUser();
+  show("main");
+</script>
+</body>
+</html>

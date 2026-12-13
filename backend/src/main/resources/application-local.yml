@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:technod;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
