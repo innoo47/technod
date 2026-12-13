@@ -1,0 +1,12 @@
+---
+paths:
+  - "backend/**"
+---
+
+# 백엔드 기술 스택
+
+- 백엔드: Java 21, Spring Boot 4.2, Spring Data JPA, Spring Security(JWT), Gradle 9(Groovy DSL), Lombok, springdoc(Swagger)
+  - Spring Boot 4는 3.x와 스타터 이름이 다르다(예: `spring-boot-starter-webmvc`, H2 콘솔은 `spring-boot-h2console` 모듈). 3.x 자료를 그대로 옮기지 말고 4.x 문서로 확인한다.
+  - Lombok은 엔티티에서만 최소한으로 쓴다(`@Getter`, `@NoArgsConstructor(access = PROTECTED)`). `@Setter`, `@Data`는 쓰지 않는다. DTO는 record.
+- DB: 개발 H2, 운영 AWS RDS(MySQL 8, utf8mb4). 두 DB에서 모두 동작하는 타입만 쓴다(JSON 컬럼 대신 TEXT + `AttributeConverter`).
+- AI 채점: Anthropic Java SDK(`com.anthropic:anthropic-java`)로 Claude Messages API 호출

@@ -1,12 +1,9 @@
-# TechNod 프론트엔드 규칙
+---
+paths:
+  - "frontend/**"
+---
 
-루트 `CLAUDE.md`(개요, 결정 사항, 작업 방식, Git)와 함께 적용한다. API 응답·오류 형식은 `.claude/rules/api.md`에 있다.
-
-## 기술 스택
-
-- 프론트엔드: React(Vite), React Router, axios
-
-## 규칙
+# 프론트엔드 규칙
 
 - 폴더: `src/app`(라우터, 로그인 상태), `src/shared`(api, ui, lib), `src/features/{auth,practice,history,mypage}`. 여러 기능이 함께 쓰는 것만 `shared`로 올린다.
 - axios 인터셉터 한곳에서 `TOKEN_EXPIRED` → 재발급 → 원래 요청 재시도를 처리한다. 동시에 여러 401이 와도 재발급은 한 번만 한다. 앱 시작 시 재발급을 한 번 불러 로그인 상태를 복구한다.
