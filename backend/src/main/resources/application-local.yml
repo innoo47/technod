@@ -10,3 +10,8 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+
+technod:
+  jwt:
+    # 로컬 개발·테스트 전용 값. 운영(prod)에서는 쓰지 않는다.
+    secret: local-only-jwt-secret-not-for-production-0123456789
