@@ -10,6 +10,13 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+    # 테이블을 만든 뒤에 초기 데이터를 넣는다
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      data-locations: classpath:db/seed/*.sql
 
 technod:
   jwt:
