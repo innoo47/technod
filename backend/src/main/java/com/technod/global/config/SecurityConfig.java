@@ -18,7 +18,8 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * 인증 설정. 세션 없이 access token(JWT)으로만 인증한다.
  *
- * <p>로그인 없이 열린 API는 회원가입, 로그인, 토큰 재발급, 로그아웃(refresh 쿠키로 처리), 스택 목록뿐이다.
+ * <p>로그인 없이 열린 API는 회원가입, 로그인, 토큰 재발급, 로그아웃(refresh 쿠키로 처리), 스택 목록,
+ * 스택별 학습 본문 수뿐이다.
  * CSRF 보호는 끈다: access token은 헤더로만 보내고, refresh 쿠키는 SameSite=Strict, Path=/api/auth로 제한한다.
  */
 @Configuration(proxyBeanMethods = false)
@@ -43,7 +44,7 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.POST,
 								"/api/auth/signup", "/api/auth/login", "/api/auth/reissue", "/api/auth/logout")
 						.permitAll()
-						.requestMatchers(HttpMethod.GET, "/api/stacks").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/stacks", "/api/lessons/summary").permitAll()
 						.requestMatchers("/h2-console/**", "/error").permitAll()
 						.anyRequest().authenticated())
 				.exceptionHandling(exceptions -> exceptions
