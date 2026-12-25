@@ -17,6 +17,7 @@
 | `docs/backend/commands.md` | 빌드·실행 명령어, 설정 파일 | `backend/` |
 | `docs/backend/architecture.md` | 패키지, 의존 규칙, SOLID·패턴, 계층 책임 | `backend/src/` |
 | `docs/backend/db.md` | DB 규칙 | domain·repository, resources |
+| `docs/backend/seed-data.md` | 초기 데이터(질문) 작성 규칙 | `backend/src/main/resources/db/seed/` |
 | `docs/backend/testing.md` | 테스트 규칙 | `backend/src/test/`, `build.gradle` |
 | `docs/backend/api.md` | API 규칙 | controller·dto·global, `frontend/src/` |
 | `docs/backend/grading.md` | AI 채점 규칙 | grading·attempt, `application*.yml` |

@@ -1,0 +1,5 @@
+# 테스트는 필요한 데이터를 직접 넣는다. 초기 데이터는 SeedDataTest에서만 실행한다.
+spring:
+  sql:
+    init:
+      mode: never
