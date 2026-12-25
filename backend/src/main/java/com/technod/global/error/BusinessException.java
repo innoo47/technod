@@ -10,6 +10,12 @@ public class BusinessException extends RuntimeException {
 		this.errorCode = errorCode;
 	}
 
+	/** 원인을 로그로 남겨야 하는 예외에 쓴다. {@code reason}은 응답에 나가지 않는다. */
+	protected BusinessException(ErrorCode errorCode, String reason, Throwable cause) {
+		super(reason, cause);
+		this.errorCode = errorCode;
+	}
+
 	public ErrorCode errorCode() {
 		return errorCode;
 	}

@@ -11,4 +11,4 @@ paths:
   - Spring Boot 4는 Jackson 3을 쓴다(`tools.jackson.databind`, 매퍼 빈은 `JsonMapper`). 어노테이션은 `com.fasterxml.jackson.annotation` 그대로다.
   - 현재 시각은 `LocalDateTime.now()` 대신 주입받은 `Clock`(`technod.zone`)으로 구한다.
 - DB: 개발 H2, 운영 AWS RDS(MySQL 8, utf8mb4). 두 DB에서 모두 동작하는 타입만 쓴다(JSON 컬럼 대신 TEXT + `AttributeConverter`).
-- AI 채점: Anthropic Java SDK(`com.anthropic:anthropic-java`)로 Claude Messages API 호출
+- AI 채점: Anthropic Java SDK(`com.anthropic:anthropic-java` 3.27)로 Claude Messages API 호출. 대체 모델(`fallbacksDefault()`)이 베타라 `client.async().beta().messages()`와 `com.anthropic.models.beta.messages`의 타입을 쓰고, 출력 형식과 effort는 `StructuredOutputConfig`에 함께 넣는다
