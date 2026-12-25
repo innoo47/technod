@@ -15,7 +15,7 @@ ERD(mermaid) / 테이블 정의: member, refresh_token, stack, question, attempt
 공통 규칙(표) / 엔드포인트 목록(표: 메서드 | 경로 | 설명 | 인증 | 화면 | 요구사항) / 인증 (AuthController): signup, login, reissue, logout / 회원 (MemberController)(표) / 질문 (StackController, QuestionController) / 풀이 (AttemptController) / 통계 (StatsController) / 오류 코드(표: code | HTTP | message, 행 형식 `| STACK\_NOT\_FOUND | 404 | ... |`) / 프론트엔드 인증 흐름 / 설계 원칙과의 연결 / 확장 단계에서 추가할 API
 
 ## AI 채점 프롬프트·응답 형식 설계 `42d2bf4d572681adb42cc77494c8acf8`
-호출 설정(표: 항목 | 값 | 이유) / 프롬프트 구성: system 프롬프트, user 메시지 템플릿 / 채점 기준 작성 형식 / 응답 스키마 / 실패 처리(표) / 비용과 응답 시간 (추정) / 품질 검증 (WBS 6.2) / 설정값 / 구현 단계에서 확인할 것
+호출 설정(표: 항목 | 값 | 이유) / 프롬프트 구성: system 프롬프트, user 메시지 템플릿 / 채점 기준 작성 형식 / 응답 스키마 / 실패 처리(표) / 비용과 응답 시간 (추정) / 품질 검증 (WBS 6.2) / 설정값 / 구현하면서 확인한 것
 
 ## 쓸 때 주의
 - `member.id` 같은 이름은 Notion이 자동 링크로 바꾸므로 `<code>`로 감싼다.
