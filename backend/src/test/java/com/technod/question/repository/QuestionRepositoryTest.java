@@ -7,6 +7,7 @@ import com.technod.global.config.TimeConfig;
 import com.technod.question.domain.Difficulty;
 import com.technod.question.domain.Question;
 import com.technod.question.domain.Stack;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,8 @@ class QuestionRepositoryTest {
 	StackRepository stackRepository;
 	@Autowired
 	QuestionRepository questionRepository;
+	@Autowired
+	EntityManager em;
 
 	Stack java;
 	Stack db;
@@ -63,6 +66,21 @@ class QuestionRepositoryTest {
 
 		assertThat(questionRepository.findByIdAndActiveTrue(hidden.getId())).isEmpty();
 		assertThat(questionRepository.findByIdAndActiveTrue(shown.getId())).isPresent();
+	}
+
+	@Test
+	void 채점할_질문은_스택까지_함께_찾고_숨긴_질문은_찾지_않는다() {
+		Question shown = save(java, true);
+		Question hidden = save(java, false);
+		em.flush();
+		em.clear();
+
+		Question found = questionRepository.findWithStackByIdAndActiveTrue(shown.getId()).orElseThrow();
+		em.clear();
+
+		// 영속성 컨텍스트 밖(트랜잭션 없는 채점 구간)에서도 스택 이름을 읽을 수 있어야 한다
+		assertThat(found.getStack().getName()).isEqualTo("Java");
+		assertThat(questionRepository.findWithStackByIdAndActiveTrue(hidden.getId())).isEmpty();
 	}
 
 	@Test

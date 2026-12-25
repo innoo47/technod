@@ -23,7 +23,7 @@ com.technod
 
 - 계층: controller → service → domain·repository 방향으로만 의존한다. controller가 repository를 직접 부르지 않는다.
 - 패키지: `attempt → question, grading`, `stats → attempt, question`, 모두 → `global`. 순환 의존 금지.
-- `attempt`는 회원을 `Long memberId`로만 참조하고 `Member` 엔티티를 import하지 않는다.
+- `attempt`는 회원을 `Long memberId`로만 참조하고 `Member` 엔티티를 import하지 않는다. `member` 패키지에서 import해도 되는 것은 `MemberWithdrawnEvent`뿐이다.
 - 회원 탈퇴 정리는 `member`가 `MemberWithdrawnEvent`를 발행하고 `attempt`의 리스너가 처리한다(같은 트랜잭션, attempt·refresh_token 삭제 후 member 삭제).
 - `grading`은 다른 도메인을 모른다. 필요한 값은 `GradingRequest`로만 받는다.
 
