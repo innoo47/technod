@@ -9,6 +9,7 @@ import java.util.List;
 import com.technod.learning.domain.LessonType;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
+import tools.jackson.core.StreamReadFeature;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.dataformat.yaml.YAMLMapper;
 
@@ -20,8 +21,9 @@ public class LessonContentParser {
 	private static final String CLOSE = "\n---\n";
 	private static final String EXTENSION = ".md";
 
-	/** 잘못 쓴 키를 조용히 무시하지 않도록 모르는 키는 오류로 본다. */
+	/** 잘못 쓴 키를 조용히 무시하지 않도록 모르는 키와 두 번 쓴 키는 오류로 본다. */
 	private final YAMLMapper yaml = YAMLMapper.builder()
+			.enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
 			.enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
 			.build();
 

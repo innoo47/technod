@@ -83,6 +83,7 @@ class LessonContentParserTest {
 	@ValueSource(strings = {
 			"---\nstack: Java\nquizes: []\n---\n본문",
 			"---\nstack: Java\ntype: OTHER\n---\n본문",
+			"---\nstack: Java\ntitle: 제목\ntitle: 다른 제목\n---\n본문",
 			"---\nstack: [Java\n---\n본문",
 			"---\n---\n본문",
 			"---\nstack: Java\n본문",

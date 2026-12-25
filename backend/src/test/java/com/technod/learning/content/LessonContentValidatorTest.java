@@ -81,6 +81,11 @@ class LessonContentValidatorTest {
 				brokenQuiz("추천 기초 없음", "    basic: thread\n", ""),
 				brokenQuiz("연결하지 않은 추천 기초", "basic: thread", "basic: heap"),
 				broken("연결하지 않은 본문 링크", "(basic:thread)", "(basic:heap)"),
+				broken("설명이 붙은 본문 링크", "(basic:thread)", "(basic:heap \"설명\")"),
+				broken("빈 확인 문제", QUIZ + QUIZ, QUIZ + QUIZ + "  -\n"),
+				broken("폴더와 다른 스택", "stack: Java", "stack: DB"),
+				broken("겹치는 기초", "basics: [thread]", "basics: [thread, thread]"),
+				broken("겹치는 질문", "[java-01]", "[java-01, java-01]"),
 				broken("없는 질문 코드", "java-01", "java-99"));
 	}
 
@@ -116,7 +121,7 @@ class LessonContentValidatorTest {
 
 	@Test
 	void 폴더가_달라도_파일_이름이_같으면_오류다() {
-		assertThat(validate(file("java/thread.md", BASIC), file("cs/thread.md", BASIC)))
+		assertThat(validate(file("java/thread.md", BASIC), file("cs/thread.md", BASIC.replace("stack: Java", "stack: CS"))))
 				.singleElement().asString().startsWith("cs/thread.md: ").contains("java/thread.md");
 	}
 
@@ -125,6 +130,20 @@ class LessonContentValidatorTest {
 		assertThat(validate(file("java/thread.md", BASIC), file("java/first.md", MAIN), file("java/second.md", MAIN),
 				file("db/index.md", MAIN.replace("stack: Java", "stack: DB"))))
 				.singleElement().asString().startsWith("java/second.md: ").contains("java/first.md");
+	}
+
+	@Test
+	void 폴더_이름은_스택_이름을_소문자와_하이픈으로_쓴_것이다() {
+		assertThat(validate(file("spring-boot/bean.md", BASIC.replace("stack: Java", "stack: Spring Boot")),
+				file("html-css/box.md", BASIC.replace("stack: Java", "stack: HTML·CSS")))).isEmpty();
+	}
+
+	@Test
+	void 같은_단원의_본문_순서가_떨어져_있으면_오류다() {
+		// 순서대로 메모리, 스레드, 메모리면 목차는 단원으로 묶여 다음 본문의 순서와 어긋난다
+		assertThat(validate(file("java/thread.md", BASIC), file("java/third.md", main("메모리", 3)),
+				file("java/first.md", main("메모리", 1)), file("java/second.md", main("스레드", 2))))
+				.singleElement().asString().startsWith("java/third.md: ").contains("메모리");
 	}
 
 	@Test
@@ -145,8 +164,12 @@ class LessonContentValidatorTest {
 	}
 
 	private List<String> validate(ContentFile... files) {
-		return validator.validate(Stream.of(files).map(parser::parse).toList(), Set.of("Java", "DB"),
+		return validator.validate(Stream.of(files).map(parser::parse).toList(), Set.of("Java", "DB", "CS", "Spring Boot", "HTML·CSS"),
 				Set.of("java-01"));
+	}
+
+	private static String main(String unit, int order) {
+		return MAIN.replace("unit: 스레드", "unit: " + unit).replace("order: 1", "order: " + order);
 	}
 
 	private static ContentFile file(String path, String raw) {

@@ -2,8 +2,11 @@ package com.technod.learning.content;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -21,7 +24,7 @@ public class LessonContentValidator {
 	private static final Pattern SLUG = Pattern.compile("[a-z0-9]+(-[a-z0-9]+)*");
 	/** {@code /api/lessons/} 바로 아래에서 이미 쓰는 주소. */
 	private static final Set<String> RESERVED_SLUGS = Set.of("summary", "progress");
-	private static final Pattern BASIC_LINK = Pattern.compile("]\\(basic:([^)\\s]*)\\)");
+	private static final Pattern BASIC_LINK = Pattern.compile("]\\(basic:([^)\\s]*)");
 	private static final int MIN_QUIZZES = 2;
 	private static final int MAX_QUIZZES = 3;
 	private static final int MIN_OPTIONS = 2;
@@ -48,6 +51,7 @@ public class LessonContentValidator {
 			}
 			checkBasicLinks(content, found);
 		}
+		checkUnitsAreContiguous(contents, errors);
 		return errors;
 	}
 
@@ -68,6 +72,8 @@ public class LessonContentValidator {
 	private void checkCommon(LessonContent content, Set<String> stackNames, Errors errors) {
 		if (content.stack() == null || !stackNames.contains(content.stack())) {
 			errors.add("없는 스택이다: " + content.stack());
+		} else if (!content.path().startsWith(folder(content.stack()) + "/")) {
+			errors.add("%s의 글은 %s 폴더에 둔다".formatted(content.stack(), folder(content.stack())));
 		}
 		checkText("title", content.title(), Lesson.TITLE_MAX_LENGTH, errors);
 		checkText("summary", content.summary(), Lesson.SUMMARY_MAX_LENGTH, errors);
@@ -90,6 +96,8 @@ public class LessonContentValidator {
 				errors.add("order가 겹친다: " + other);
 			}
 		}
+		checkNoDuplicates("basics", content.basics(), errors);
+		checkNoDuplicates("questions", content.questions(), errors);
 		content.basics().stream().filter(slug -> !basicSlugs.contains(slug))
 				.forEach(slug -> errors.add("없는 기초다: " + slug));
 		content.questions().stream().filter(code -> !questionCodes.contains(code))
@@ -103,6 +111,10 @@ public class LessonContentValidator {
 	}
 
 	private void checkQuiz(String label, QuizContent quiz, List<String> basics, Errors errors) {
+		if (quiz == null) {
+			errors.add(label + "내용이 비어 있다");
+			return;
+		}
 		checkText(label + "question", quiz.question(), Quiz.TEXT_MAX_LENGTH, errors);
 		checkText(label + "correct", quiz.correct(), Quiz.TEXT_MAX_LENGTH, errors);
 		checkText(label + "hint", quiz.hint(), Quiz.TEXT_MAX_LENGTH, errors);
@@ -131,6 +143,36 @@ public class LessonContentValidator {
 				.distinct()
 				.filter(slug -> !content.basics().contains(slug))
 				.forEach(slug -> errors.add("본문에서 연결한 기초가 basics에 없다: " + slug));
+	}
+
+	/** 목차는 단원으로 묶어 보여 주므로, 한 단원이 떨어져 있으면 목차와 다음 본문의 순서가 어긋난다. */
+	private void checkUnitsAreContiguous(List<LessonContent> contents, List<String> errors) {
+		Map<String, List<LessonContent>> mainsByStack = contents.stream()
+				.filter(content -> content.isMain() && content.stack() != null && content.order() != null
+						&& content.unit() != null)
+				.sorted(Comparator.comparing(LessonContent::order))
+				.collect(Collectors.groupingBy(LessonContent::stack));
+		for (List<LessonContent> mains : mainsByStack.values()) {
+			Set<String> seen = new HashSet<>();
+			String current = null;
+			for (LessonContent main : mains) {
+				if (!main.unit().equals(current) && !seen.add(main.unit())) {
+					new Errors(main.path(), errors).add("같은 단원의 order는 이어져야 한다: " + main.unit());
+				}
+				current = main.unit();
+			}
+		}
+	}
+
+	private void checkNoDuplicates(String name, List<String> values, Errors errors) {
+		if (new HashSet<>(values).size() != values.size()) {
+			errors.add(name + "에 같은 값이 두 번 있다");
+		}
+	}
+
+	/** 스택의 콘텐츠 폴더 이름. 예: {@code Spring Boot → spring-boot}, {@code HTML·CSS → html-css} */
+	private static String folder(String stack) {
+		return stack.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
 	}
 
 	private void checkText(String name, String value, int maxLength, Errors errors) {
