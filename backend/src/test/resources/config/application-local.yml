@@ -3,3 +3,8 @@ spring:
   sql:
     init:
       mode: never
+
+# 테스트 DB에는 스택이 없어 콘텐츠를 반영할 수 없다. LearningContentTest에서만 켠다.
+technod:
+  learning:
+    import-on-startup: false

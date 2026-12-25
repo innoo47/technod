@@ -19,6 +19,7 @@ technod:
   learning:
     # 학습 콘텐츠 파일({스택}/{slug}.md). 서버가 켜질 때 DB에 반영한다
     content-location: "classpath*:content/*/*.md"
+    import-on-startup: true
   zone: Asia/Seoul
   jwt:
     # 서명 키(32바이트 이상). 운영에서는 환경 변수 JWT_SECRET으로만 받는다.
