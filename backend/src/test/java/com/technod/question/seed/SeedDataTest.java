@@ -3,6 +3,8 @@ package com.technod.question.seed;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import com.technod.global.config.JpaConfig;
 import com.technod.global.config.TimeConfig;
@@ -27,26 +29,33 @@ import org.springframework.test.context.jdbc.SqlConfig;
 		config = @SqlConfig(encoding = "UTF-8"))
 class SeedDataTest {
 
-	private static final long QUESTIONS_PER_STACK = 20;
-
 	@Autowired
 	StackRepository stackRepository;
 	@Autowired
 	QuestionRepository questionRepository;
 
 	@Test
-	void 스택은_화면_순서대로_5개다() {
+	void 스택은_화면_순서대로_8개다() {
 		assertThat(stackRepository.findAllWithActiveQuestionCount())
 				.extracting(StackQuestionCount::name)
-				.containsExactly("Java", "DB", "Spring Boot", "CS", "OOP");
+				.containsExactly("Java", "DB", "Spring Boot", "CS", "OOP", "HTML·CSS", "JavaScript", "React");
 	}
 
 	@Test
-	void 스택마다_질문이_20개다() {
+	void 질문을_쓴_스택은_20개이고_나머지는_아직_없다() {
 		assertThat(stackRepository.findAllWithActiveQuestionCount())
-				.allSatisfy(stack -> assertThat(stack.questionCount())
-						.as(stack.name())
-						.isEqualTo(QUESTIONS_PER_STACK));
+				.extracting(StackQuestionCount::questionCount)
+				.containsExactly(20L, 20L, 20L, 20L, 20L, 0L, 0L, 0L);
+	}
+
+	@Test
+	void 질문_코드는_스택_이름과_번호다() {
+		List<String> expected = Stream.of("java", "db", "spring-boot", "cs", "oop")
+				.flatMap(stack -> IntStream.rangeClosed(1, 20).mapToObj(number -> "%s-%02d".formatted(stack, number)))
+				.toList();
+
+		assertThat(questionRepository.findAll()).extracting(Question::getCode)
+				.containsExactlyInAnyOrderElementsOf(expected);
 	}
 
 	@Test

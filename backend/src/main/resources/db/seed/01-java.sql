@@ -1,8 +1,9 @@
 -- Java 면접 질문. 작성 형식과 규칙은 docs/backend/seed-data.md를 따른다.
 
 -- 01. JVM의 메모리 구조를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-01',
 'JVM의 메모리 구조를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -22,8 +23,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 02. ==와 equals()의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-02',
 '==와 equals()의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -42,8 +44,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 03. equals()를 재정의할 때 hashCode()도 함께 재정의해야 하는 이유는 무엇인가요?
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-03',
 'equals()를 재정의할 때 hashCode()도 함께 재정의해야 하는 이유는 무엇인가요?',
 'MEDIUM',
 '[필수 포인트]
@@ -63,8 +66,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 04. String, StringBuilder, StringBuffer의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-04',
 'String, StringBuilder, StringBuffer의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -83,8 +87,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 05. 오버로딩과 오버라이딩의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-05',
 '오버로딩과 오버라이딩의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -104,8 +109,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 06. 추상 클래스와 인터페이스의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-06',
 '추상 클래스와 인터페이스의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -125,8 +131,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 07. ArrayList와 LinkedList의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-07',
 'ArrayList와 LinkedList의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -145,8 +152,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 08. HashMap의 내부 동작 원리를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-08',
 'HashMap의 내부 동작 원리를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -167,8 +175,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 09. HashMap과 ConcurrentHashMap의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-09',
 'HashMap과 ConcurrentHashMap의 차이를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -188,8 +197,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 10. Checked Exception과 Unchecked Exception의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-10',
 'Checked Exception과 Unchecked Exception의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -208,8 +218,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 11. 가비지 컬렉션(GC)의 동작 원리를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-11',
 '가비지 컬렉션(GC)의 동작 원리를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -230,8 +241,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 12. 제네릭을 사용하는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-12',
 '제네릭을 사용하는 이유를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -251,8 +263,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 13. final 키워드를 변수, 메서드, 클래스에 붙였을 때의 의미를 각각 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-13',
 'final 키워드를 변수, 메서드, 클래스에 붙였을 때의 의미를 각각 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -272,8 +285,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 14. 스트림(Stream) API의 특징과 사용할 때 주의할 점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-14',
 '스트림(Stream) API의 특징과 사용할 때 주의할 점을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -294,8 +308,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 15. Optional을 사용하는 이유와 올바른 사용법을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-15',
 'Optional을 사용하는 이유와 올바른 사용법을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -315,8 +330,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 16. 프로세스와 비교해 자바의 스레드를 설명하고, 스레드를 직접 만드는 대신 스레드 풀을 쓰는 이유를 말해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-16',
 '프로세스와 비교해 자바의 스레드를 설명하고, 스레드를 직접 만드는 대신 스레드 풀을 쓰는 이유를 말해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -336,8 +352,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 17. synchronized가 필요한 이유와 동작 방식을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-17',
 'synchronized가 필요한 이유와 동작 방식을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -358,8 +375,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 18. 데드락이 무엇인지, 어떻게 예방할 수 있는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-18',
 '데드락이 무엇인지, 어떻게 예방할 수 있는지 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -379,8 +397,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 19. static 키워드의 의미와 사용할 때 주의할 점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-19',
 'static 키워드의 의미와 사용할 때 주의할 점을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -401,8 +420,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 20. 리플렉션이 무엇이고 어디에 쓰이는지, 단점은 무엇인지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Java'),
+'java-20',
 '리플렉션이 무엇이고 어디에 쓰이는지, 단점은 무엇인지 설명해 주세요.',
 'HARD',
 '[필수 포인트]

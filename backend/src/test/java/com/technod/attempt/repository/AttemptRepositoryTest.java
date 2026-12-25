@@ -44,8 +44,8 @@ class AttemptRepositoryTest {
 	void setUp() {
 		java = persist(Stack.create("Java", "컬렉션, JVM", 1));
 		db = persist(Stack.create("DB", "인덱스", 2));
-		javaQuestion = persist(Question.create(java, "자바 질문", Difficulty.MEDIUM, "기준", "모범 답안"));
-		dbQuestion = persist(Question.create(db, "DB 질문", Difficulty.HARD, "기준", "모범 답안"));
+		javaQuestion = persist(Question.create(java, "java-01", "자바 질문", Difficulty.MEDIUM, "기준", "모범 답안"));
+		dbQuestion = persist(Question.create(db, "db-01", "DB 질문", Difficulty.HARD, "기준", "모범 답안"));
 	}
 
 	@Test

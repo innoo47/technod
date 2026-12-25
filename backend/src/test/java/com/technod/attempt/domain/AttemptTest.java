@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 class AttemptTest {
 
-	private final Question question = Question.create(Stack.create("Java", "컬렉션, JVM", 1), "질문",
+	private final Question question = Question.create(Stack.create("Java", "컬렉션, JVM", 1), "java-01", "질문",
 			Difficulty.MEDIUM, "기준", "모범 답안");
 
 	@Test

@@ -1,6 +1,9 @@
 package com.technod.question.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.util.List;
 
 import com.technod.global.config.JpaConfig;
 import com.technod.global.config.TimeConfig;
@@ -13,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 
 @DataJpaTest
 @Import({JpaConfig.class, TimeConfig.class})
@@ -25,6 +29,7 @@ class QuestionRepositoryTest {
 	@Autowired
 	EntityManager em;
 
+	int sequence;
 	Stack java;
 	Stack db;
 	Stack oop;
@@ -84,6 +89,24 @@ class QuestionRepositoryTest {
 	}
 
 	@Test
+	void 질문_코드는_겹칠_수_없다() {
+		questionRepository.saveAndFlush(Question.create(java, "java-01", "질문", Difficulty.EASY, "기준", "모범 답안"));
+
+		assertThatThrownBy(() -> questionRepository.saveAndFlush(
+				Question.create(java, "java-01", "다른 질문", Difficulty.EASY, "기준", "모범 답안")))
+				.isInstanceOf(DataIntegrityViolationException.class);
+	}
+
+	@Test
+	void 코드로_찾을_때는_숨긴_질문도_찾는다() {
+		Question shown = save(java, true);
+		Question hidden = save(java, false);
+
+		assertThat(questionRepository.findAllByCodeIn(List.of(shown.getCode(), hidden.getCode(), "none")))
+				.containsExactlyInAnyOrder(shown, hidden);
+	}
+
+	@Test
 	void 생성_수정_시각이_채워진다() {
 		Question question = save(java, true);
 
@@ -92,7 +115,7 @@ class QuestionRepositoryTest {
 	}
 
 	private Question save(Stack stack, boolean active) {
-		Question question = Question.create(stack, "질문", Difficulty.MEDIUM, "기준", "모범 답안");
+		Question question = Question.create(stack, "code-" + ++sequence, "질문", Difficulty.MEDIUM, "기준", "모범 답안");
 		if (!active) {
 			question.deactivate();
 		}

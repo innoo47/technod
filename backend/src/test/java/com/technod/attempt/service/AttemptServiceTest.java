@@ -164,7 +164,7 @@ class AttemptServiceTest {
 	}
 
 	private static Question question() {
-		Question question = Question.create(Stack.create("Java", "컬렉션, JVM", 1), "질문", Difficulty.MEDIUM,
+		Question question = Question.create(Stack.create("Java", "컬렉션, JVM", 1), "java-01", "질문", Difficulty.MEDIUM,
 				"채점 기준", "모범 답안");
 		ReflectionTestUtils.setField(question, "id", 12L);
 		return question;

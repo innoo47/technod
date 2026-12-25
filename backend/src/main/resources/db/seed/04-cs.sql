@@ -1,8 +1,9 @@
 -- CS 면접 질문. 작성 형식과 규칙은 docs/backend/seed-data.md를 따른다.
 
 -- 01. 프로세스와 스레드의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-01',
 '프로세스와 스레드의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -22,8 +23,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 02. 컨텍스트 스위칭이 무엇이고 왜 비용이 드는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-02',
 '컨텍스트 스위칭이 무엇이고 왜 비용이 드는지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -42,8 +44,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 03. 동기와 비동기, 블로킹과 논블로킹의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-03',
 '동기와 비동기, 블로킹과 논블로킹의 차이를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -63,8 +66,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 04. 가상 메모리와 페이징에 대해 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-04',
 '가상 메모리와 페이징에 대해 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -85,8 +89,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 05. CPU 스케줄링이 무엇인지, 대표적인 알고리즘과 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-05',
 'CPU 스케줄링이 무엇인지, 대표적인 알고리즘과 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -107,8 +112,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 06. 뮤텍스와 세마포어의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-06',
 '뮤텍스와 세마포어의 차이를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -129,8 +135,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 07. TCP와 UDP의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-07',
 'TCP와 UDP의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -150,8 +157,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 08. TCP의 3-way handshake 과정을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-08',
 'TCP의 3-way handshake 과정을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -171,8 +179,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 09. HTTP 메서드 GET과 POST의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-09',
 'HTTP 메서드 GET과 POST의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -192,8 +201,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 10. HTTP 상태 코드의 종류와 자주 쓰는 코드를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-10',
 'HTTP 상태 코드의 종류와 자주 쓰는 코드를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -214,8 +224,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 11. HTTPS가 HTTP와 어떻게 다르고, 어떤 방식으로 안전하게 통신하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-11',
 'HTTPS가 HTTP와 어떻게 다르고, 어떤 방식으로 안전하게 통신하는지 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -236,8 +247,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 12. 브라우저에 URL을 입력하고 화면이 나타날 때까지의 과정을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-12',
 '브라우저에 URL을 입력하고 화면이 나타날 때까지의 과정을 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -258,8 +270,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 13. REST API가 무엇이고, 어떤 원칙으로 설계하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-13',
 'REST API가 무엇이고, 어떤 원칙으로 설계하는지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -281,8 +294,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 14. CORS가 무엇이고 왜 필요한지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-14',
 'CORS가 무엇이고 왜 필요한지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -302,8 +316,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 15. HTTP가 무상태(Stateless)라는 것이 무슨 뜻이고, 로그인 상태는 어떻게 유지하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-15',
 'HTTP가 무상태(Stateless)라는 것이 무슨 뜻이고, 로그인 상태는 어떻게 유지하는지 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -323,8 +338,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 16. 스택과 큐의 차이를 설명하고, 사용 예를 들어 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-16',
 '스택과 큐의 차이를 설명하고, 사용 예를 들어 주세요.',
 'EASY',
 '[필수 포인트]
@@ -344,8 +360,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 17. 시간 복잡도와 빅오(Big-O) 표기법을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-17',
 '시간 복잡도와 빅오(Big-O) 표기법을 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -365,8 +382,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 18. 이진 탐색 트리의 특징과 한계를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-18',
 '이진 탐색 트리의 특징과 한계를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -387,8 +405,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 19. DFS와 BFS의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-19',
 'DFS와 BFS의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -410,8 +429,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 20. 캐시가 무엇이고, 사용할 때 주의할 점은 무엇인지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'CS'),
+'cs-20',
 '캐시가 무엇이고, 사용할 때 주의할 점은 무엇인지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]

@@ -87,7 +87,7 @@ class QuestionServiceTest {
 	}
 
 	private Question question(long id) {
-		Question question = Question.create(java, "질문 " + id, Difficulty.MEDIUM, "기준", "모범 답안");
+		Question question = Question.create(java, "java-" + id, "질문 " + id, Difficulty.MEDIUM, "기준", "모범 답안");
 		ReflectionTestUtils.setField(question, "id", id);
 		return question;
 	}
