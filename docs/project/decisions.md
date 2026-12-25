@@ -6,6 +6,7 @@
 |---|---|---|
 | 스택 | Java, DB, Spring Boot, CS, OOP. WBS 9단계에서 HTML·CSS, JavaScript, React를 추가한다. 스택마다 면접 질문 20문항과 학습 콘텐츠를 둔다 | `stack` 테이블 |
 | 학습 | 확인 문제를 모두 맞히면 본문 완료. 한번 완료하면 유지한다. 기초는 진도에 세지 않는다. AI를 쓰지 않는다 | `design/learning-design.md` |
+| 학습 콘텐츠 반영 | 서버가 켜질 때 Markdown 파일을 검사해 DB에 반영한다. 오류가 하나라도 있거나, 글이 있는데 파일이 0개면 서버를 켜지 않는다 | `technod.learning.content-location`, `technod.learning.import-on-startup` |
 | 오답 노트 | 질문별 **가장 최근** 풀이가 70점 미만인 질문. 다시 풀어 70점 이상이면 빠진다 | `technod.wrong-note.threshold=70` |
 | 하루 채점 횟수 | 30회. 채점 **성공**만 센다. Asia/Seoul 자정 기준 | `technod.grading.daily-limit=30` |
 | 답변 길이 | 1~3,000자 | DTO `@Size` |

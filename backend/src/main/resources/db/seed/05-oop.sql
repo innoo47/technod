@@ -1,8 +1,9 @@
 -- OOP 면접 질문. 작성 형식과 규칙은 docs/backend/seed-data.md를 따른다.
 
 -- 01. 객체지향 프로그래밍(OOP)의 네 가지 특징을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-01',
 '객체지향 프로그래밍(OOP)의 네 가지 특징을 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -22,8 +23,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 02. 클래스와 객체(인스턴스)의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-02',
 '클래스와 객체(인스턴스)의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -43,8 +45,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 03. 캡슐화가 무엇이고 왜 필요한지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-03',
 '캡슐화가 무엇이고 왜 필요한지 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -64,8 +67,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 04. 상속의 장점과 단점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-04',
 '상속의 장점과 단점을 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -85,8 +89,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 05. 다형성이 무엇인지 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-05',
 '다형성이 무엇인지 예시와 함께 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -106,8 +111,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 06. 추상화가 무엇인지 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-06',
 '추상화가 무엇인지 예시와 함께 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -127,8 +133,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 07. 절차지향 프로그래밍과 객체지향 프로그래밍의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-07',
 '절차지향 프로그래밍과 객체지향 프로그래밍의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -148,8 +155,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 08. 단일 책임 원칙(SRP)을 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-08',
 '단일 책임 원칙(SRP)을 예시와 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -168,8 +176,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 09. 개방-폐쇄 원칙(OCP)을 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-09',
 '개방-폐쇄 원칙(OCP)을 예시와 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -189,8 +198,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 10. 리스코프 치환 원칙(LSP)을 위반하는 예와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-10',
 '리스코프 치환 원칙(LSP)을 위반하는 예와 함께 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -211,8 +221,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 11. 인터페이스 분리 원칙(ISP)을 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-11',
 '인터페이스 분리 원칙(ISP)을 예시와 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -231,8 +242,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 12. 의존성 역전 원칙(DIP)을 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-12',
 '의존성 역전 원칙(DIP)을 예시와 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -252,8 +264,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 13. 상속보다 조합(합성)을 권장하는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-13',
 '상속보다 조합(합성)을 권장하는 이유를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -273,8 +286,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 14. 결합도와 응집도가 무엇이고, 좋은 설계와 어떤 관계가 있는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-14',
 '결합도와 응집도가 무엇이고, 좋은 설계와 어떤 관계가 있는지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -294,8 +308,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 15. 싱글톤 패턴이 무엇이고, 장점과 주의할 점은 무엇인지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-15',
 '싱글톤 패턴이 무엇이고, 장점과 주의할 점은 무엇인지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -316,8 +331,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 16. 전략 패턴이 무엇인지 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-16',
 '전략 패턴이 무엇인지 예시와 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -336,8 +352,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 17. 템플릿 메서드 패턴과 전략 패턴의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-17',
 '템플릿 메서드 패턴과 전략 패턴의 차이를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -358,8 +375,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 18. 옵저버 패턴이 무엇이고, 어떤 상황에 쓰는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-18',
 '옵저버 패턴이 무엇이고, 어떤 상황에 쓰는지 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -380,8 +398,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 19. 데코레이터 패턴이 무엇인지 예시와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-19',
 '데코레이터 패턴이 무엇인지 예시와 함께 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -402,8 +421,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 20. 객체의 책임과 협력이 무엇인지, "묻지 말고 시켜라(Tell, Don't Ask)" 원칙과 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'OOP'),
+'oop-20',
 '객체의 책임과 협력이 무엇인지, "묻지 말고 시켜라(Tell, Don''t Ask)" 원칙과 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]

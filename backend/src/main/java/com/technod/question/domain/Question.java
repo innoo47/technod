@@ -14,6 +14,7 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,7 +25,8 @@ import lombok.NoArgsConstructor;
  */
 @Getter
 @Entity
-@Table(name = "question", indexes = @Index(name = "idx_question_stack_active", columnList = "stack_id, active"))
+@Table(name = "question", uniqueConstraints = @UniqueConstraint(name = "uk_question_code", columnNames = "code"),
+		indexes = @Index(name = "idx_question_stack_active", columnList = "stack_id, active"))
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Question extends BaseTimeEntity {
 
@@ -35,6 +37,10 @@ public class Question extends BaseTimeEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "stack_id", nullable = false, foreignKey = @ForeignKey(name = "fk_question_stack"))
 	private Stack stack;
+
+	/** 바뀌지 않는 이름(예: java-17). 학습 콘텐츠 파일이 관련 질문을 가리킬 때 쓴다. */
+	@Column(nullable = false, length = 50)
+	private String code;
 
 	@Column(nullable = false, columnDefinition = "text")
 	private String content;
@@ -53,8 +59,10 @@ public class Question extends BaseTimeEntity {
 	@Column(nullable = false)
 	private boolean active;
 
-	private Question(Stack stack, String content, Difficulty difficulty, String gradingCriteria, String modelAnswer) {
+	private Question(Stack stack, String code, String content, Difficulty difficulty, String gradingCriteria,
+			String modelAnswer) {
 		this.stack = stack;
+		this.code = code;
 		this.content = content;
 		this.difficulty = difficulty;
 		this.gradingCriteria = gradingCriteria;
@@ -63,9 +71,9 @@ public class Question extends BaseTimeEntity {
 	}
 
 	/** 출제 중인 상태로 질문을 만든다. */
-	public static Question create(Stack stack, String content, Difficulty difficulty, String gradingCriteria,
-			String modelAnswer) {
-		return new Question(stack, content, difficulty, gradingCriteria, modelAnswer);
+	public static Question create(Stack stack, String code, String content, Difficulty difficulty,
+			String gradingCriteria, String modelAnswer) {
+		return new Question(stack, code, content, difficulty, gradingCriteria, modelAnswer);
 	}
 
 	/** 출제를 멈춘다. 행은 남겨 풀이 기록과 통계가 그대로 이 질문을 가리키게 한다. */

@@ -1,8 +1,9 @@
 -- DB 면접 질문. 작성 형식과 규칙은 docs/backend/seed-data.md를 따른다.
 
 -- 01. 기본 키(Primary Key)와 외래 키(Foreign Key)의 역할을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-01',
 '기본 키(Primary Key)와 외래 키(Foreign Key)의 역할을 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -22,8 +23,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 02. INNER JOIN과 LEFT JOIN의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-02',
 'INNER JOIN과 LEFT JOIN의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -42,8 +44,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 03. WHERE와 HAVING의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-03',
 'WHERE와 HAVING의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -62,8 +65,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 04. DDL과 DML의 차이를 DROP과 DELETE를 예로 들어 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-04',
 'DDL과 DML의 차이를 DROP과 DELETE를 예로 들어 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -84,8 +88,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 05. 트랜잭션이 무엇인지, ACID와 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-05',
 '트랜잭션이 무엇인지, ACID와 함께 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -107,8 +112,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 06. 인덱스가 무엇인지, 장점과 단점을 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-06',
 '인덱스가 무엇인지, 장점과 단점을 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -128,8 +134,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 07. 인덱스에 B+Tree를 주로 사용하는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-07',
 '인덱스에 B+Tree를 주로 사용하는 이유를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -149,8 +156,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 08. 인덱스를 걸었는데도 사용되지 않는 경우를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-08',
 '인덱스를 걸었는데도 사용되지 않는 경우를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -170,8 +178,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 09. 복합 인덱스를 만들 때 컬럼 순서가 중요한 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-09',
 '복합 인덱스를 만들 때 컬럼 순서가 중요한 이유를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -190,8 +199,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 10. 정규화가 무엇인지, 제1~3정규형과 함께 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-10',
 '정규화가 무엇인지, 제1~3정규형과 함께 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -212,8 +222,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 11. 일대다 관계와 다대다 관계를 테이블로 어떻게 설계하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-11',
 '일대다 관계와 다대다 관계를 테이블로 어떻게 설계하는지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -233,8 +244,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 12. 트랜잭션 격리 수준 네 가지와 각각에서 생길 수 있는 문제를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-12',
 '트랜잭션 격리 수준 네 가지와 각각에서 생길 수 있는 문제를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -255,8 +267,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 13. 느린 쿼리를 발견했을 때 어떻게 원인을 찾고 개선할지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-13',
 '느린 쿼리를 발견했을 때 어떻게 원인을 찾고 개선할지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -276,8 +289,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 14. SQL 인젝션이 무엇이고 어떻게 막는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-14',
 'SQL 인젝션이 무엇이고 어떻게 막는지 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -297,8 +311,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 15. 낙관적 락과 비관적 락의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-15',
 '낙관적 락과 비관적 락의 차이를 설명하고, 각각 언제 쓰는지 말해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -319,8 +334,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 16. 서브쿼리와 조인의 차이를 설명하고, 어떤 기준으로 선택하는지 말해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-16',
 '서브쿼리와 조인의 차이를 설명하고, 어떤 기준으로 선택하는지 말해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -341,8 +357,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 17. 클러스터형 인덱스와 보조 인덱스(세컨더리 인덱스)의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-17',
 '클러스터형 인덱스와 보조 인덱스(세컨더리 인덱스)의 차이를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -362,8 +379,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 18. 커넥션 풀을 사용하는 이유와 크기를 정할 때 고려할 점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-18',
 '커넥션 풀을 사용하는 이유와 크기를 정할 때 고려할 점을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -383,8 +401,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 19. 관계형 데이터베이스와 NoSQL의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-19',
 '관계형 데이터베이스와 NoSQL의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -405,8 +424,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 20. OFFSET 방식 페이징의 문제점과 커서 기반 페이징을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'DB'),
+'db-20',
 'OFFSET 방식 페이징의 문제점과 커서 기반 페이징을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]

@@ -1,8 +1,9 @@
 -- Spring Boot 면접 질문. 작성 형식과 규칙은 docs/backend/seed-data.md를 따른다.
 
 -- 01. IoC와 DI가 무엇인지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-01',
 'IoC와 DI가 무엇인지 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -21,8 +22,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 02. Spring과 Spring Boot의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-02',
 'Spring과 Spring Boot의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -42,8 +44,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 03. 스프링 빈(Bean)이 무엇이고, 등록하는 방법에는 무엇이 있는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-03',
 '스프링 빈(Bean)이 무엇이고, 등록하는 방법에는 무엇이 있는지 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -63,8 +66,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 04. 의존성 주입 방법 중 생성자 주입을 권장하는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-04',
 '의존성 주입 방법 중 생성자 주입을 권장하는 이유를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -85,8 +89,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 05. 스프링 빈의 기본 스코프가 싱글톤인 이유와 주의할 점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-05',
 '스프링 빈의 기본 스코프가 싱글톤인 이유와 주의할 점을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -106,8 +111,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 06. AOP가 무엇이고 어디에 사용하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-06',
 'AOP가 무엇이고 어디에 사용하는지 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -127,8 +133,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 07. @Transactional의 동작 원리와, 같은 클래스 내부 호출에서 적용되지 않는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-07',
 '@Transactional의 동작 원리와, 같은 클래스 내부 호출에서 적용되지 않는 이유를 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -150,8 +157,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 08. 스프링 MVC에서 요청이 들어와 응답이 나가기까지의 과정을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-08',
 '스프링 MVC에서 요청이 들어와 응답이 나가기까지의 과정을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -172,8 +180,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 09. @Controller와 @RestController의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-09',
 '@Controller와 @RestController의 차이를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -193,8 +202,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 10. Controller, Service, Repository로 계층을 나누는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-10',
 'Controller, Service, Repository로 계층을 나누는 이유를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -215,8 +225,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 11. 필터(Filter)와 인터셉터(Interceptor)의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-11',
 '필터(Filter)와 인터셉터(Interceptor)의 차이를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -237,8 +248,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 12. 스프링에서 예외를 한곳에서 처리하는 방법과 그 장점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-12',
 '스프링에서 예외를 한곳에서 처리하는 방법과 그 장점을 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -258,8 +270,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 13. API 응답에 엔티티 대신 DTO를 사용하는 이유를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-13',
 'API 응답에 엔티티 대신 DTO를 사용하는 이유를 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -280,8 +293,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 14. JPA가 무엇이고, 사용했을 때의 장점과 단점을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-14',
 'JPA가 무엇이고, 사용했을 때의 장점과 단점을 설명해 주세요.',
 'EASY',
 '[필수 포인트]
@@ -301,8 +315,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 15. JPA의 영속성 컨텍스트가 무엇이고 어떤 이점이 있는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-15',
 'JPA의 영속성 컨텍스트가 무엇이고 어떤 이점이 있는지 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -324,8 +339,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 16. JPA의 N+1 문제가 무엇이고 어떻게 해결하는지 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-16',
 'JPA의 N+1 문제가 무엇이고 어떻게 해결하는지 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -347,8 +363,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 17. 지연 로딩과 즉시 로딩의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-17',
 '지연 로딩과 즉시 로딩의 차이를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -368,8 +385,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 18. Spring Security에서 로그인한 사용자를 인증하는 과정을 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-18',
 'Spring Security에서 로그인한 사용자를 인증하는 과정을 설명해 주세요.',
 'HARD',
 '[필수 포인트]
@@ -391,8 +409,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 19. 세션 방식과 JWT 방식 인증의 차이를 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-19',
 '세션 방식과 JWT 방식 인증의 차이를 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]
@@ -413,8 +432,9 @@ INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_ans
 TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- 20. 단위 테스트와 통합 테스트의 차이를 스프링 부트와 연결해 설명해 주세요.
-INSERT INTO question (stack_id, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
+INSERT INTO question (stack_id, code, content, difficulty, grading_criteria, model_answer, active, created_at, updated_at) VALUES (
 (SELECT id FROM stack WHERE name = 'Spring Boot'),
+'spring-boot-20',
 '단위 테스트와 통합 테스트의 차이를 스프링 부트와 연결해 설명해 주세요.',
 'MEDIUM',
 '[필수 포인트]

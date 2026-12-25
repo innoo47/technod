@@ -43,8 +43,8 @@ class QuestionApiIntegrationTest {
 	void setUp() {
 		java = stackRepository.save(Stack.create("Java", "컬렉션, JVM", 1));
 		shown = questionRepository.save(
-				Question.create(java, "JVM 메모리 구조를 설명해 주세요.", Difficulty.EASY, "비공개 기준", "비공개 모범 답안"));
-		hidden = Question.create(java, "숨긴 질문", Difficulty.HARD, "기준", "모범 답안");
+				Question.create(java, "java-01", "JVM 메모리 구조를 설명해 주세요.", Difficulty.EASY, "비공개 기준", "비공개 모범 답안"));
+		hidden = Question.create(java, "java-02", "숨긴 질문", Difficulty.HARD, "기준", "모범 답안");
 		hidden.deactivate();
 		questionRepository.save(hidden);
 		bearer = "Bearer " + jwtProvider.createAccessToken(1L).value();

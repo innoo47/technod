@@ -74,7 +74,7 @@ class AttemptFlowIntegrationTest {
 	void setUp() {
 		Stack java = stackRepository.save(Stack.create("Java", "컬렉션, JVM", 1));
 		question = questionRepository.save(
-				Question.create(java, "HashMap은 스레드에 안전한가요?", Difficulty.MEDIUM, "비공개 기준", "모범 답안"));
+				Question.create(java, "java-01", "HashMap은 스레드에 안전한가요?", Difficulty.MEDIUM, "비공개 기준", "모범 답안"));
 	}
 
 	@AfterEach
