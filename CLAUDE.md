@@ -1,6 +1,6 @@
 # TechNod
 
-신입 백엔드 개발자 준비생이 Java, DB, Spring Boot, CS, OOP 면접 질문에 서술형으로 답하고, Claude API로 점수·피드백·꼬리 질문을 받는 웹 서비스입니다. 개인 학습 프로젝트이며, **OOP·아키텍처·유지보수 연습**이 이 프로젝트의 목적입니다. 코드를 쓸 때는 기능이 동작하는 것만큼 아래 설계 규칙을 지키는 것을 중요하게 봅니다.
+신입 웹 개발자 준비생이 기술 스택을 학습하고, 면접 질문에 서술형으로 답해 Claude API로 점수·피드백·꼬리 질문을 받는 웹 서비스입니다. 개인 학습 프로젝트이며, **OOP·아키텍처·유지보수 연습**이 이 프로젝트의 목적입니다. 코드를 쓸 때는 기능이 동작하는 것만큼 아래 설계 규칙을 지키는 것을 중요하게 봅니다.
 
 ## 규칙 문서 (`docs/`)
 
@@ -38,7 +38,7 @@ technod/
 ├── CLAUDE.md          개요와 규칙 문서 목록
 ├── .claude/rules/docs → ../../docs (심볼릭 링크)
 ├── docs/              규칙 문서 (project / backend / frontend)
-├── design/            디자인 시안 (수정 시 화면설계서와 맞춘다)
+├── design/            디자인 시안과 기능 설계 (시안 수정 시 화면설계서와 맞춘다)
 ├── backend/           Spring Boot (com.technod)
 └── frontend/          React (Vite, TypeScript)
 ```

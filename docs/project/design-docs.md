@@ -11,6 +11,7 @@
 | AI 채점 프롬프트·응답 형식 | [Notion](https://app.notion.com/p/42d2bf4d572681adb42cc77494c8acf8) |
 | 요구사항 명세(FR/NFR)·WBS | [Google Sheets: TechNod 요구사항 명세서](https://docs.google.com/spreadsheets/d/1T2KXNLAp8UNdM8-O2gRcmZ581MAi2Pamb8LS8cNDG6s/edit) |
 | 화면설계서 (SCR-01~08) | [Google Slides: TechNod 화면설계서](https://docs.google.com/presentation/d/1hpvJfXJn2tuvcm9KFDGlWDiAn_P7hSs-_3pAFJaCdwA/edit) |
+| 학습 기능 설계 (WBS 9단계) | `design/learning-design.md`, 목업 `design/learning-mockup.html` |
 | 디자인 시안 (실행 가능한 HTML) | `design/prototype.html`, 아이콘 `design/technod-icon.svg` |
 
 ## 문서 동기화
